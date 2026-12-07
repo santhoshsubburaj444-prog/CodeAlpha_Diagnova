@@ -3,6 +3,7 @@ import {
   BrowserRouter,
   Routes,
   Route,
+  NavLink,
   Link,
   useNavigate,
 } from 'react-router-dom'
@@ -24,7 +25,6 @@ import {
 
 import './App.css'
 
-
 function Dashboard() {
   const navigate = useNavigate()
 
@@ -41,16 +41,17 @@ function Dashboard() {
       })
   }, [])
 
+  const isConnected =
+    backendStatus.toLowerCase() === 'healthy' ||
+    backendStatus.toLowerCase() === 'connected'
+
   const handleLogout = async () => {
     setLogoutError('')
 
     try {
       await logoutUser()
-
       localStorage.removeItem('isAuthenticated')
-
       navigate('/login', { replace: true })
-
     } catch (error) {
       setLogoutError(error.message || 'Logout failed')
     }
@@ -63,6 +64,8 @@ function Dashboard() {
       description:
         'Evaluate heart health using clinical parameters and medical data.',
       path: '/heart-disease',
+      theme: 'heart',
+      number: '01',
     },
     {
       icon: '🩸',
@@ -70,6 +73,8 @@ function Dashboard() {
       description:
         'Estimate diabetes risk using glucose levels and other health indicators.',
       path: '/diabetes',
+      theme: 'diabetes',
+      number: '02',
     },
     {
       icon: '🔬',
@@ -77,6 +82,8 @@ function Dashboard() {
       description:
         'Analyze tumor measurements using machine learning classification.',
       path: '/breast-cancer',
+      theme: 'cancer',
+      number: '03',
     },
   ]
 
@@ -85,20 +92,39 @@ function Dashboard() {
 
       <aside className="sidebar">
 
-        <h2 className="logo">
-          MediPredict <span>AI</span>
-        </h2>
+        <div className="brand">
+          <div className="brand-icon">✚</div>
 
-        <p className="menu-label">MENU</p>
+          <div>
+            <h2 className="logo">Diagnova</h2>
+            <p className="brand-caption">
+              INTELLIGENT HEALTHCARE
+            </p>
+          </div>
+        </div>
+
+        <p className="menu-label">MAIN MENU</p>
 
         <nav>
-          <Link to="/">▦ Dashboard</Link>
-          <Link to="/heart-disease">♡ Heart Disease</Link>
-          <Link to="/diabetes">✚ Diabetes</Link>
-          <Link to="/breast-cancer">⚕ Breast Cancer</Link>
+          <NavLink to="/" end>
+            <span>▦</span> Dashboard
+          </NavLink>
+
+          <NavLink to="/heart-disease">
+            <span>♡</span> Heart Disease
+          </NavLink>
+
+          <NavLink to="/diabetes">
+            <span>✚</span> Diabetes
+          </NavLink>
+
+          <NavLink to="/breast-cancer">
+            <span>⚕</span> Breast Cancer
+          </NavLink>
         </nav>
 
         <div className="sidebar-bottom">
+
           <a href="#about">ⓘ About Project</a>
 
           <button
@@ -108,6 +134,7 @@ function Dashboard() {
           >
             ↪ Logout
           </button>
+
         </div>
 
       </aside>
@@ -117,60 +144,143 @@ function Dashboard() {
         <header className="topbar">
 
           <div>
+            <p className="topbar-label">OVERVIEW</p>
             <h3>Dashboard</h3>
-            <p>AI-Powered Disease Prediction System</p>
-            <p>Backend Status: {backendStatus}</p>
-
-            {logoutError && (
-              <p className="auth-error">{logoutError}</p>
-            )}
+            <p>Your intelligent healthcare workspace</p>
           </div>
 
-          <div className="profile">U</div>
+          <div className="topbar-right">
+
+            <div
+              className={`backend-badge ${
+                isConnected ? 'online' : 'offline'
+              }`}
+            >
+              <span className="status-dot"></span>
+              Backend {backendStatus}
+            </div>
+
+            <div className="profile">U</div>
+
+          </div>
 
         </header>
 
+        {logoutError && (
+          <p className="auth-error">{logoutError}</p>
+        )}
+
         <section className="welcome">
 
-          <div>
+          <div className="welcome-content">
+
             <p className="welcome-tag">
-              WELCOME TO MEDIPREDICT AI
+              WELCOME TO DIAGNOVA
             </p>
 
             <h1>
-              Take a step towards
+              Smarter Insights.
               <br />
-              better health.
+              Better Health Awareness.
             </h1>
 
             <p>
-              Use machine learning to explore disease risk
-              predictions based on medical data.
+              Explore AI-powered disease prediction using
+              machine learning and medical data.
             </p>
+
+            <Link
+              to="/heart-disease"
+              className="welcome-button"
+            >
+              Explore Predictions →
+            </Link>
+
           </div>
 
           <div className="welcome-icon">🩺</div>
+
+          <div className="welcome-decoration"></div>
+
+        </section>
+
+        <section className="stats-grid">
+
+          <article className="stat-card">
+
+            <div className="stat-icon blue-stat">🧠</div>
+
+            <div>
+              <p>AI Technology</p>
+              <h2>ML Powered</h2>
+              <span>Machine learning based</span>
+            </div>
+
+          </article>
+
+          <article className="stat-card">
+
+            <div className="stat-icon teal-stat">📊</div>
+
+            <div>
+              <p>Prediction Modules</p>
+              <h2>03</h2>
+              <span>Available disease models</span>
+            </div>
+
+          </article>
+
+          <article className="stat-card">
+
+            <div className="stat-icon purple-stat">🔗</div>
+
+            <div>
+              <p>Backend Connection</p>
+              <h2>{isConnected ? 'Online' : 'Offline'}</h2>
+              <span>{backendStatus}</span>
+            </div>
+
+          </article>
 
         </section>
 
         <section className="overview">
 
-          <h2>Prediction Services</h2>
+          <div className="section-heading">
 
-          <p className="section-description">
-            Select a disease to begin your health prediction.
-          </p>
+            <div>
+              <p className="section-tag">OUR SERVICES</p>
+
+              <h2>Explore Prediction Models</h2>
+
+              <p className="section-description">
+                Choose a prediction module to get started.
+              </p>
+            </div>
+
+            <span className="model-count">03 MODELS</span>
+
+          </div>
 
           <div className="disease-grid">
 
             {diseases.map((disease) => (
+
               <article
-                className="disease-card"
+                className={`disease-card ${disease.theme}`}
                 key={disease.name}
               >
 
-                <div className="disease-icon">
-                  {disease.icon}
+                <div className="card-top">
+
+                  <div className="disease-icon">
+                    {disease.icon}
+                  </div>
+
+                  <span className="card-number">
+                    {disease.number}
+                  </span>
+
                 </div>
 
                 <h3>{disease.name}</h3>
@@ -181,10 +291,11 @@ function Dashboard() {
                   className="card-link"
                   to={disease.path}
                 >
-                  Start Prediction →
+                  Start Prediction <span>→</span>
                 </Link>
 
               </article>
+
             ))}
 
           </div>
@@ -193,10 +304,14 @@ function Dashboard() {
 
         <section className="info-section" id="about">
 
-          <h2>About MediPredict AI</h2>
+          <p className="section-tag">
+            ABOUT THE PLATFORM
+          </p>
+
+          <h2>About Diagnova</h2>
 
           <p>
-            MediPredict AI is an educational machine learning
+            Diagnova is an educational machine learning
             project that demonstrates classification techniques
             using structured medical datasets to estimate
             disease risk.
@@ -205,13 +320,15 @@ function Dashboard() {
         </section>
 
         <footer>
+
           <p>
-            © 2026 MediPredict AI | CodeAlpha Internship Project
+            © 2026 Diagnova | CodeAlpha Internship Project
           </p>
 
           <p>
             For educational purposes only. Not a medical diagnosis.
           </p>
+
         </footer>
 
       </main>
@@ -220,21 +337,15 @@ function Dashboard() {
   )
 }
 
-
 function App() {
   return (
     <BrowserRouter>
 
       <Routes>
 
-        {/* Public authentication pages */}
-
         <Route path="/login" element={<Login />} />
 
         <Route path="/register" element={<Register />} />
-
-
-        {/* Protected application pages */}
 
         <Route element={<ProtectedRoute />}>
 

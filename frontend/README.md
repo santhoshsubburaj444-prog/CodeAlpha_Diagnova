@@ -1,16 +1,95 @@
-# React + Vite
+# Diagnova – Intelligent Disease Prediction System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Diagnova is a machine learning-based disease prediction system designed to help users explore preliminary predictions for three major health conditions: Heart Disease, Diabetes, and Breast Cancer.
 
-Currently, two official plugins are available:
+The application provides a user-friendly dashboard with secure login and registration functionality, allowing users to access the available prediction modules.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **User Authentication:** Secure user registration and login.
+- **Heart Disease Prediction:** Predicts the possibility of heart disease using user-provided health parameters.
+- **Diabetes Prediction:** Estimates diabetes risk based on medical input values.
+- **Breast Cancer Prediction:** Provides a prediction based on relevant diagnostic features.
+- **Interactive Dashboard:** Clean and user-friendly interface.
+- **Backend Integration:** React frontend connected to a Flask backend.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Technologies Used
 
-## Expanding the ESLint configuration
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- CSS
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Backend
+- Python
+- Flask
+- Flask-CORS
+- SQLite
+
+### Machine Learning
+- Scikit-learn
+- Pickle
+
+## Project Structure
+
+```text
+Diagnova/
+├── frontend/
+│   ├── src/
+│   │   ├── auth/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   └── App.css
+│   └── package.json
+│
+└── backend/
+    ├── app.py
+    ├── heart_disease_model.pkl
+    ├── diabetes_model.pkl
+    └── breast_cancer_model.pkl
+```
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd Disease-Prediction-System
+```
+
+### 2. Backend Setup
+
+```bash
+cd backend
+pip install -r requirements.txt
+python app.py
+```
+
+### 3. Frontend Setup
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open the local URL displayed in the terminal to access Diagnova.
+
+## Important Note
+
+Diagnova is an educational machine learning project developed as part of the CodeAlpha internship. Its predictions are not a substitute for professional medical diagnosis or advice.
+
+## Project Information
+
+- **Project Name:** Diagnova
+- **Domain:** Machine Learning
+- **Internship:** CodeAlpha
+- **Project Type:** Disease Prediction System
+
+---
+
+Developed as part of the CodeAlpha Machine Learning Internship.
