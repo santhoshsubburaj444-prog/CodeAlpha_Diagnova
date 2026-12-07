@@ -10,6 +10,7 @@ function Login() {
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
 
   const handleLogin = async (e) => {
     e.preventDefault()
@@ -22,7 +23,6 @@ function Login() {
       localStorage.setItem('isAuthenticated', 'true')
 
       navigate('/', { replace: true })
-
     } catch (error) {
       setMessage(error.message || 'Login failed. Please try again.')
     } finally {
@@ -34,7 +34,7 @@ function Login() {
     <div className="auth-page">
       <div className="auth-card">
 
-        <h1>MediPredict <span>AI</span></h1>
+        <h1>Diagnova <span>AI</span></h1>
 
         <p className="auth-subtitle">Welcome Back!</p>
 
@@ -56,13 +56,24 @@ function Login() {
 
           <label>Password</label>
 
-          <input
-            type="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+          <div className="password-field">
+            <input
+              type={showPassword ? 'text' : 'password'}
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+
+            <button
+              type="button"
+              className="password-toggle"
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+            >
+              {showPassword ? 'Hide' : 'Show'}
+            </button>
+          </div>
 
           {message && (
             <p className="auth-error" role="alert">

@@ -786,3 +786,821 @@ footer {
     font-size: 21px;
   }
 }
+
+/* =========================================
+   DIAGNOVA - PREMIUM DASHBOARD DESIGN
+========================================= */
+
+/* MAIN LAYOUT */
+
+.app {
+  background: #080f1e;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 260px;
+  background: #101a2c;
+  border-right: 1px solid #26364d;
+  padding: 30px 20px;
+}
+
+/* BRAND */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 55px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-size: 21px;
+  margin: 0;
+  color: #f8fafc;
+}
+
+.brand-caption {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  color: #8295b0;
+  margin-top: 5px;
+}
+
+/* SIDEBAR NAVIGATION */
+
+.menu-label {
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.sidebar nav {
+  gap: 9px;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  color: #aab8ca;
+  transition: all 0.25s ease;
+}
+
+.sidebar nav a span {
+  font-size: 19px;
+  width: 22px;
+  text-align: center;
+}
+
+.sidebar nav a.active,
+.sidebar nav a:hover {
+  background: linear-gradient(
+    100deg,
+    rgba(37, 99, 235, 0.25),
+    rgba(13, 148, 136, 0.10)
+  );
+  color: #60d5e8;
+  border-left: 3px solid #38bdf8;
+  transform: translateX(3px);
+}
+
+.logout-button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  text-align: left;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #fca5a5;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.logout-button:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+/* TOPBAR */
+
+.topbar {
+  margin-bottom: 28px;
+}
+
+.topbar-label,
+.section-tag {
+  color: #38bdf8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.topbar h3 {
+  font-size: 27px;
+  color: #f8fafc;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.backend-badge {
+  padding: 9px 13px;
+  border-radius: 30px;
+  font-size: 12px;
+  background: #172235;
+  border: 1px solid #30435c;
+}
+
+.backend-badge.online {
+  color: #4ade80;
+}
+
+.backend-badge.offline {
+  color: #fca5a5;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 7px;
+}
+
+/* WELCOME BANNER */
+
+.welcome {
+  position: relative;
+  overflow: hidden;
+  min-height: 280px;
+  padding: 42px;
+  background: linear-gradient(
+    115deg,
+    #142e59,
+    #075b70,
+    #087f83
+  );
+  border: 1px solid rgba(96, 165, 250, 0.2);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.welcome-tag {
+  color: #99f6e4;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.welcome h1 {
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.welcome-content > p:not(.welcome-tag) {
+  color: #dbeafe;
+  font-size: 14px;
+  max-width: 470px;
+  margin-top: 12px;
+}
+
+.welcome-button {
+  display: inline-block;
+  margin-top: 23px;
+  padding: 12px 20px;
+  border-radius: 9px;
+  background: white;
+  color: #075985;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
+  transition: 0.25s;
+}
+
+.welcome-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.welcome-icon {
+  position: absolute;
+  right: 65px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 100px;
+  opacity: 0.9;
+  z-index: 2;
+}
+
+.welcome-decoration {
+  position: absolute;
+  right: -65px;
+  bottom: -160px;
+  width: 350px;
+  height: 350px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(255, 255, 255, 0.035),
+    0 0 0 70px rgba(255, 255, 255, 0.025);
+}
+
+/* STATISTICS CARDS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  background: #131f33;
+  border: 1px solid #263950;
+  border-radius: 14px;
+  transition: 0.25s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.blue-stat {
+  background: #1d3762;
+}
+
+.teal-stat {
+  background: #124b4c;
+}
+
+.purple-stat {
+  background: #382c62;
+}
+
+.stat-card p {
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.stat-card h2 {
+  color: #f8fafc;
+  font-size: 20px;
+  margin: 5px 0;
+}
+
+.stat-card span {
+  color: #64748b;
+  font-size: 10px;
+}
+
+/* PREDICTION SERVICES */
+
+.overview {
+  margin-top: 45px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-heading h2 {
+  color: #f8fafc;
+  font-size: 23px;
+}
+
+.disease-grid {
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.model-count {
+  color: #67e8f9;
+  background: #123b4b;
+  padding: 9px 13px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.disease-card {
+  position: relative;
+  overflow: hidden;
+  padding: 27px;
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.disease-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.disease-card.heart {
+  border-top: 3px solid #f87171;
+}
+
+.disease-card.diabetes {
+  border-top: 3px solid #fbbf24;
+}
+
+.disease-card.cancer {
+  border-top: 3px solid #a78bfa;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-number {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.disease-card .disease-icon {
+  margin-bottom: 20px;
+}
+
+.disease-card.heart .disease-icon {
+  background: #45232f;
+}
+
+.disease-card.diabetes .disease-icon {
+  background: #49351f;
+}
+
+.disease-card.cancer .disease-icon {
+  background: #352c55;
+}
+
+.disease-card h3 {
+  font-size: 19px;
+  margin-bottom: 13px;
+}
+
+.disease-card p {
+  min-height: 75px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.card-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 12px 14px;
+  background: #1e3a5f;
+  color: #7dd3fc;
+  border: 1px solid #285078;
+  transition: 0.25s;
+}
+
+.card-link:hover {
+  background: #2563eb;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.card-link span {
+  font-size: 18px;
+}
+
+/* ABOUT SECTION */
+
+.info-section {
+  margin-top: 40px;
+  padding: 30px;
+  background: linear-gradient(120deg, #142238, #172b3e);
+  border: 1px solid #30435c;
+}
+
+.info-section h2 {
+  margin-bottom: 12px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 15px 0;
+  border-top: 1px solid #263449;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .disease-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .sidebar {
+    width: 75px;
+    padding: 20px 8px;
+  }
+
+  .brand {
+    flex-direction: column;
+    margin-bottom: 35px;
+  }
+
+  .logo,
+  .brand-caption {
+    display: none;
+  }
+
+  .sidebar nav a {
+    justify-content: center;
+    font-size: 0;
+  }
+
+  .sidebar nav a span {
+    font-size: 20px;
+  }
+
+  .sidebar-bottom a,
+  .logout-button {
+    font-size: 0;
+    text-align: center;
+  }
+
+  .main-content {
+    padding: 18px;
+  }
+
+  .topbar {
+    align-items: flex-start;
+  }
+
+  .topbar-right {
+    gap: 8px;
+  }
+
+  .backend-badge {
+    font-size: 0;
+  }
+
+  .status-dot {
+    margin: 0;
+  }
+
+  .welcome {
+    padding: 25px;
+  }
+
+  .welcome-icon {
+    display: none;
+  }
+
+  .welcome h1 {
+    font-size: 26px;
+  }
+
+  .stats-grid,
+  .disease-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+/* Password visibility toggle */
+
+.password-field {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.password-field input {
+  width: 100%;
+  padding-right: 65px;
+}
+
+.password-field .password-toggle {
+  position: absolute;
+  right: 10px;
+  width: auto;
+  padding: 6px 9px;
+  margin: 0;
+  background: transparent;
+  color: #159baf;
+  border: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.password-field .password-toggle:hover {
+  background: transparent;
+  color: #087b91;
+}
+
+/* ==========================================
+   DIAGNOVA - PREMIUM AUTHENTICATION REDESIGN
+========================================== */
+
+.auth-page {
+  position: relative;
+  min-height: 100vh;
+  overflow: auto;
+  padding: 35px 20px;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(37, 99, 235, 0.22), transparent 38%),
+    radial-gradient(ellipse at 85% 85%, rgba(13, 148, 136, 0.20), transparent 38%),
+    linear-gradient(135deg, #050b18, #0b1930 55%, #071523);
+}
+
+/* Subtle background decoration */
+
+.auth-page::before,
+.auth-page::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(2px);
+}
+
+.auth-page::before {
+  width: 260px;
+  height: 260px;
+  top: -100px;
+  right: -70px;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow:
+    0 0 0 35px rgba(56, 189, 248, 0.025),
+    0 0 0 70px rgba(56, 189, 248, 0.02);
+}
+
+.auth-page::after {
+  width: 200px;
+  height: 200px;
+  bottom: -100px;
+  left: -60px;
+  border: 1px solid rgba(45, 212, 191, 0.18);
+}
+
+/* Authentication card */
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  max-width: 455px;
+  padding: 45px 42px;
+  background: rgba(19, 32, 52, 0.88);
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  border-radius: 22px;
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+.auth-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #2dd4bf, transparent);
+}
+
+/* Diagnova branding */
+
+.auth-card h1 {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  color: #f8fafc;
+  margin-bottom: 22px;
+}
+
+.auth-card h1 span {
+  color: #2dd4bf;
+}
+
+/* Welcome heading */
+
+.auth-card .auth-subtitle {
+  color: #f8fafc;
+  font-size: 25px;
+  font-weight: 750;
+  margin-bottom: 9px;
+}
+
+.auth-card > p:not(.auth-subtitle):not(.auth-switch) {
+  color: #9fb0c5;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Form layout */
+
+.auth-card form {
+  margin-top: 30px;
+}
+
+.auth-card form label {
+  display: block;
+  color: #dbeafe;
+  font-size: 13px;
+  font-weight: 650;
+  margin-bottom: 9px;
+}
+
+/* Input fields */
+
+.auth-card form input {
+  width: 100%;
+  min-height: 49px;
+  padding: 13px 15px;
+  margin-bottom: 21px;
+  border: 1px solid #354963;
+  border-radius: 10px;
+  background: rgba(5, 15, 30, 0.82);
+  color: #f8fafc;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-card form input::placeholder {
+  color: #70839d;
+}
+
+.auth-card form input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.13);
+  outline: none;
+}
+
+/* Password field spacing */
+
+.auth-card .password-field {
+  margin-bottom: 21px;
+}
+
+.auth-card .password-field input {
+  margin-bottom: 0;
+  padding-right: 72px;
+}
+
+.auth-card .password-field .password-toggle {
+  width: auto;
+  min-height: auto;
+  padding: 7px 10px;
+  margin: 0;
+  background: transparent;
+  border: none;
+  color: #5eead4;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: none;
+  transform: none;
+}
+
+.auth-card .password-field .password-toggle:hover {
+  color: #7dd3fc;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Primary action button */
+
+.auth-card form > button[type="submit"] {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 8px;
+  padding: 14px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #2563eb, #0d9488);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.auth-card form > button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+}
+
+.auth-card form > button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Error message */
+
+.auth-card .auth-error {
+  color: #fecaca;
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.28);
+  border-radius: 9px;
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 5px 0 15px;
+}
+
+/* Login / Register navigation */
+
+.auth-card .auth-switch {
+  color: #aab8ca;
+  font-size: 13px;
+  margin-top: 27px;
+  margin-bottom: 0;
+}
+
+.auth-card .auth-switch a {
+  color: #5eead4;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-card .auth-switch a:hover {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
+
+/* Responsive design */
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 20px 14px;
+  }
+
+  .auth-card {
+    padding: 35px 23px;
+    border-radius: 17px;
+  }
+
+  .auth-card h1 {
+    font-size: 29px;
+  }
+
+  .auth-card .auth-subtitle {
+    font-size: 22px;
+  }
+}
